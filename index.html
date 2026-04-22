@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Posse de Meia Bola — onde o Camilo escreve as notícias até onde consegue." />
+  <title>Posse de Meia Bola | A notícia que come</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <span class="ticker-label">🔴 AO VIVO</span>
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker">
+        <span>URGENTE: Camilo prometeu terminar a matéria principal até as 18h — são 23h51 e ele &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>VAR analisa lance há 40 minutos e conclui que "precisa de mais uma &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>Técnico anuncia revolução tática que consiste basicamente em &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>Presidente garante que o clube está "no caminho certo" — o caminho leva para &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>Camilo avisa: a segunda parte desta notícia sai assim que ele terminar de &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>EXCLUSIVO: revelamos o nome do novo reforço, que começa com a letra &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span>Jogador promete "dar tudo" em campo sem especificar tudo de &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="eyebrow">
+      <div class="container eyebrow-inner">
+        <span id="dataAtual"></span>
+        <span class="dot">·</span>
+        <span>Editor: Camilo &nbsp;|&nbsp; Status atual: <em class="status-camilo" id="statusCamilo">digitando...</em></span>
+        <span class="dot">·</span>
+        <span>Notícias completas hoje: <strong>0</strong></span>
+        <span class="dot">·</span>
+        <span>Notícias pela metade: <strong id="contMetade">7</strong></span>
+      </div>
+    </div>
+
+    <div class="header-main container">
+      <div class="logo-area">
+        <div class="logo-bola">⚽</div>
+        <div class="logo-textos">
+          <div class="logo-nome">POSSE DE MEIA BOLA</div>
+          <div class="logo-sub">NO MEIO DE CAMPO</div>
+          <div class="logo-tag-line">notícias escritas pelo Camilo · até onde o Camilo vai</div>
+        </div>
+      </div>
+      <button class="btn-gerar" onclick="gerarNoticia()">⚡ NOVA NOTÍCIA DO CAMILO</button>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container nav-inner">
+        <button class="nbtn active" onclick="ir('home',this)">🏠 HOME</button>
+        <button class="nbtn" onclick="ir('noticias',this)">📰 NOTÍCIAS DO CAMILO</button>
+        <button class="nbtn" onclick="ir('equipe',this)">🎙️ EQUIPE</button>
+        <button class="nbtn" onclick="ir('sobre',this)">🏟️ SOBRE</button>
+        <button class="nbtn" onclick="ir('contato',this)">📩 CON</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MODAL NOTÍCIA GERADA -->
+  <div class="modal-bg" id="modalBg" onclick="fecharModalFora(event)">
+    <div class="modal-box">
+      <button class="modal-x" onclick="fecharModal()">✕</button>
+      <div class="modal-etiqueta">📝 CAMILO ACABOU DE ESCREVER</div>
+      <h2 class="modal-titulo" id="mTitulo"></h2>
+      <div class="modal-byline">Por <strong>Camilo</strong> · <span id="mTempo"></span></div>
+      <p class="modal-corpo" id="mCorpo"></p>
+      <div class="modal-cortado">
+        <div class="camilo-saiu">
+          <span class="camilo-icon">📝</span>
+          <div>
+            <strong>O Camilo parou aqui.</strong>
+            <span id="mMotivo"></span>
+          </div>
+        </div>
+      </div>
+      <p class="modal-aviso">* A continuação desta matéria está prevista para <span id="mPrevisao"></span>. Acreditamos nele.</p>
+    </div>
+  </div>
+
+  <main>
+  <div class="container">
+
+    <!-- ======== HOME ======== -->
+    <section id="sec-home" class="pagina ativa">
+
+      <!-- HERO -->
+      <div class="hero-grid">
+
+        <div class="hero-principal">
+          <div class="tag tag-fogo">🔥 GRANDE MATÉRIA — EM CONSTRUÇÃO HÁ 11 DIAS</div>
+          <h2 class="hero-titulo">
+            Presidente do clube anuncia janela de transferências "histórica" e promete trazer jogadores que vão fazer a torcida
+          </h2>
+          <div class="camilo-parou">
+            <span class="cp-icon">📝</span>
+            <div class="cp-texto">
+              <strong>Camilo parou aqui.</strong> Foi buscar um café na padaria da esquina às 14h32 de terça-feira. A padaria fecha às 15h. São <span id="horaAgora"></span>.
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span class="chip autor-chip">✍️ Camilo</span>
+            <span class="chip tempo-chip">iniciada há 11 dias</span>
+            <span class="chip status-chip">⏳ 31% concluída</span>
+          </div>
+        </div>
+
+        <div class="hero-lateral">
+
+          <div class="lat-card">
+            <div class="tag tag-var">🔬 VAR</div>
+            <h3>Árbitro reverte pênalti após assistir ao lance 17 vezes e concluir que "ainda não está certo de</h3>
+            <div class="lat-meta"><span class="chip autor-chip mini">✍️ Edisparoni</span></div>
+          </div>
+
+          <div class="lat-card">
+            <div class="tag tag-inter">🌍 INTER</div>
+            <h3>Clube europeu anuncia "o maior reforço da história" mas o comunicado oficial termina com</h3>
+            <div class="lat-meta"><span class="chip autor-chip mini">✍️ Bala Juquinha</span></div>
+          </div>
+
+          <div class="lat-card">
+            <div class="tag tag-lance">⏱️ ÚLTIMO LANCE</div>
+            <h3>Ventonaldo jura que sentiu o jogo mudar completamente. O que mudou exatamente ele vai explicar</h3>
+            <div class="lat-meta"><span class="chip autor-chip mini">✍️ Ventonaldo</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BANNER NOTÍCIA PELA METADE -->
+      <div class="banner-metade">
+        <div class="bm-label">📰 NOTÍCIA PELA METADE™ — ASSINATURA DO CAMILO</div>
+        <div class="bm-titulo">
+          "O atacante driblou três defensores, arrancou em velocidade pela esquerda, ajeitou o corpo para o chute e então o Camilo
+        </div>
+        <div class="bm-rodape">[ matéria enviada às 22h17 · última edição: 22h17 · progresso: 52% ]</div>
+      </div>
+
+      <!-- DESTAQUES -->
+      <div class="sec-header">
+        <h2 class="sec-titulo">DESTAQUES — EDITADOS PELO CAMILO (ATÉ ONDE DEU)</h2>
+      </div>
+
+      <div class="cards-grid">
+
+        <article class="noticia-card">
+          <div class="tag tag-nacional">🇧🇷 NACIONAL</div>
+          <h3>Goleiro defende pênalti, chora, agradece a Deus, ao pai, à mãe, ao cachorro e estava prestes a mencionar o</h3>
+          <p class="nc-resumo">Em entrevista emocionante após a partida, o atleta elencou 23 agradecimentos em 90 segundos. A lista foi interrompida pelo repórter que precisava ir ao banheiro. O Camilo foi cobrir e também não voltou.</p>
+          <div class="nc-corte">✂ <em>Camilo saiu para o intervalo e esqueceu de voltar</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 2h</span></div>
+        </article>
+
+        <article class="noticia-card">
+          <div class="tag tag-var">🔬 VAR</div>
+          <h3>Nova câmera do VAR com resolução 16K capta, pela primeira vez na história, a expressão exata do árbitro quando ele</h3>
+          <p class="nc-resumo">A tecnologia avançada prometia revolucionar a arbitragem. Após 40 minutos de análise, o árbitro de vídeo comunicou que "a imagem ficou boa, mas a decisão eu ainda não".</p>
+          <div class="nc-corte">✂ <em>Camilo estava escrevendo o lead quando o computador</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 3h</span></div>
+        </article>
+
+        <article class="noticia-card">
+          <div class="tag tag-inter">🌍 INTER</div>
+          <h3>Técnico revela esquema tático secreto que "vai mudar o futebol moderno" — a revelação é basicamente</h3>
+          <p class="nc-resumo">Em coletiva de imprensa de 90 minutos, o treinador desenhou no quadro negro, apagou, redesenhou, apagou de novo e terminou dizendo: "vocês vão entender quando virem no jogo". O jogo foi ontem.</p>
+          <div class="nc-corte">✂ <em>Camilo foi pesquisar mais sobre o assunto e abriu 47 abas</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 5h</span></div>
+        </article>
+
+        <article class="noticia-card">
+          <div class="tag tag-lance">⏱️ ÚLTIMO LANCE</div>
+          <h3>Atacante perde gol incrível, olha para o céu, balança a cabeça e parece estar prestes a dizer algo muito impor</h3>
+          <p class="nc-resumo">O momento foi captado por doze câmeras. O atleta abriu a boca, fez uma pausa dramática de 4 segundos e então o técnico o substituiu. A fala histórica permanece desconhecida.</p>
+          <div class="nc-corte">✂ <em>Camilo tentou entrevistar o jogador mas errou o vestiário</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 1h</span></div>
+        </article>
+
+        <article class="noticia-card">
+          <div class="tag tag-nacional">🇧🇷 NACIONAL</div>
+          <h3>Torcida organizada lança manifesto exigindo mudanças no clube — o documento tem 14 páginas, mas as últimas 7</h3>
+          <p class="nc-resumo">O texto exige renovação do elenco, mudança de comissão técnica, reforma do estádio e pelo menos mais seis outras demandas que o Camilo ainda está tentando decifrar porque a letra está muito pequenininha.</p>
+          <div class="nc-corte">✂ <em>Camilo perdeu o documento impresso no ônibus</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 6h</span></div>
+        </article>
+
+        <article class="noticia-card">
+          <div class="tag tag-var">🔬 VAR</div>
+          <h3>Jogador reclama de marcação do VAR e diz em entrevista que a tecnologia "não serve pra nada porque ela mostra exatamente o que acon</h3>
+          <p class="nc-resumo">O atleta, revoltado após a eliminação, deu sua declaração mais coerente até hoje. O repórter que gravava a entrevista ficou sem bateria no celular. O Camilo estava ao lado e havia esquecido o gravador.</p>
+          <div class="nc-corte">✂ <em>Camilo anotou no guardanapo mas jogou fora sem querer</em></div>
+          <div class="nc-meta"><span class="chip autor-chip mini">✍️ Camilo</span><span class="chip tempo-chip mini">há 4h</span></div>
+        </article>
+
+      </div>
+
+      <!-- ANÚNCIO FICTÍCIO 1 -->
+      <div class="anuncio-ficticio">
+        <div class="af-label">PUBLI</div>
+        <div class="af-conteudo">
+          <div class="af-emoji">🎓</div>
+          <div class="af-texto">
+            <strong>CURSO: SEJA COMENTARISTA ESPORTIVO EM 3 PASSOS</strong><br/>
+            Passo 1: Fale muito. Passo 2: Não explique nada. Passo 3: Quando perguntarem, diga que "o futebol é muito com
+          </div>
+        </div>
+        <div class="af-rodape">Inscrições abertas · Carga horária: 40h (ou metade disso) · Prof. Vestino</div>
+      </div>
+
+      <!-- SEÇÃO CAMILO EM DESTAQUE NA HOME -->
+      <div class="sec-header">
+        <h2 class="sec-titulo">O CAMILO EM TEMPO REAL</h2>
+      </div>
+      <div class="camilo-live">
+        <div class="cl-avatar">📝</div>
+        <div class="cl-info">
+          <div class="cl-nome">CAMILO</div>
+          <div class="cl-cargo">Editor-Chefe · Criador de Notícias Pela Metade · Figura Quase Mítica</div>
+          <div class="cl-status-live">
+            <span class="dot-live"></span>
+            <span id="camiloStatusLive">Camilo está digitando a notícia sobre o Palmeiras desde ontem...</span>
+          </div>
+          <div class="cl-progresso-wrap">
+            <div class="cl-prog-label">Progresso da matéria mais importante da semana:</div>
+            <div class="cl-barra-bg"><div class="cl-barra-fill" id="camiloBarra"></div></div>
+            <div class="cl-prog-num" id="camiloPct">47%</div>
+          </div>
+          <div class="cl-ultima">
+            <strong>Último trecho salvo pelo Camilo:</strong>
+            <blockquote class="camilo-quote" id="ultimoTrecho">
+              "O jogador avançou pelo lado esquerdo, cortou para o meio, olhou para a área e então decidiu que ia"
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======== NOTÍCIAS DO CAMILO ======== -->
+    <section id="sec-noticias" class="pagina">
+
+      <div class="sec-header">
+        <h2 class="sec-titulo">NOTÍCIAS DO CAMILO</h2>
+        <p class="sec-sub">Todas escritas pelo Camilo · Nenhuma terminada pelo Camilo · Confiança inabalável no Camilo</p>
+      </div>
+
+      <!-- CATEGORIAS -->
+      <div class="cat-tabs">
+        <button class="cat-btn active" onclick="filtrarCat('todas',this)">Todas</button>
+        <button class="cat-btn" onclick="filtrarCat('nacional',this)">🇧🇷 Nacional</button>
+        <button class="cat-btn" onclick="filtrarCat('inter',this)">🌍 Internacional</button>
+        <button class="cat-btn" onclick="filtrarCat('var',this)">🔬 VAR (Versões Alternativas da Realidade)</button>
+        <button class="cat-btn" onclick="filtrarCat('lance',this)">⏱️ Último Lance</button>
+      </div>
+
+      <div class="noticias-lista" id="listaNoticias">
+
+        <div class="noticia-full" data-cat="nacional">
+          <div class="nf-header">
+            <div class="tag tag-nacional">🇧🇷 NACIONAL</div>
+            <span class="nf-data">há 30 min · Camilo</span>
+          </div>
+          <h2 class="nf-titulo">Diretor de futebol do clube convoca coletiva de imprensa para anunciar "a maior novidade da história do clube", que é basicamente a confirmação de que o clube vai continuar exis</h2>
+          <p class="nf-corpo">A coletiva durou duas horas. O diretor chegou com uma pasta enorme cheia de documentos. Abriu a pasta. Olhou para os papéis. Fechou a pasta. Pediu um copo d'água. Bebeu devagar. Abriu a pasta de novo. E então o Camilo precisou sair porque o estacionamento ia cobrar a hora cheia.</p>
+          <div class="nf-corte">
+            <span class="corte-icon">✂</span>
+            <span><em>"Estava chegando na melhor parte,"</em> disse o Camilo, que estava chegando na melhor parte.</span>
+          </div>
+          <div class="nf-aviso">📊 Matéria: 61% concluída · Previsão de conclusão: próxima semana (a mesma previsão da semana passada)</div>
+        </div>
+
+        <div class="noticia-full" data-cat="var">
+          <div class="nf-header">
+            <div class="tag tag-var">🔬 VAR</div>
+            <span class="nf-data">há 1h · Camilo</span>
+          </div>
+          <h2 class="nf-titulo">Árbitro do VAR passa 52 minutos analisando lance e ao final comunica que "a imagem está ótima, o problema é que eu não consigo decidir se aquilo foi ou não foi porque depende muito de como você olha e do ângulo que você usa e também de</h2>
+          <p class="nf-corpo">A análise começou no minuto 34 da segunda etapa. O jogo estava empatado. As duas torcidas aguardavam. Os jogadores sentaram no gramado. O técnico tomou mais dois antiácidos. O Camilo estava transmitindo ao vivo, mas o celular travou na hora H e ele perdeu tudo.</p>
+          <div class="nf-corte">
+            <span class="corte-icon">✂</span>
+            <span>O Camilo reconstruiu a matéria de memória. A memória do Camilo alcança até este ponto.</span>
+          </div>
+          <div class="nf-aviso">📊 Matéria: 44% concluída · Câmera do VAR: funcionando · Câmera do Camilo: na assistência técnica</div>
+        </div>
+
+        <div class="noticia-full" data-cat="inter">
+          <div class="nf-header">
+            <div class="tag tag-inter">🌍 INTERNACIONAL</div>
+            <span class="nf-data">há 2h · Camilo</span>
+          </div>
+          <h2 class="nf-titulo">Real Madrid anuncia contratação milionária de jogador que, segundo a nota oficial do clube, "vai revolucionar o futebol mundial com suas características únicas de</h2>
+          <p class="nf-corpo">O comunicado oficial foi publicado no site do clube às 10h da manhã no horário de Madri. Tinha três parágrafos. O Camilo estava traduzindo do espanhol com o Google Tradutor quando a internet caiu. O terceiro parágrafo continha exatamente a informação mais importante.</p>
+          <div class="nf-corte">
+            <span class="corte-icon">✂</span>
+            <span>O Camilo jurou que vai traduzir o terceiro parágrafo. O Google Tradutor aguarda.</span>
+          </div>
+          <div class="nf-aviso">📊 Matéria: 67% concluída · Idioma: espanhol (parcialmente) · Tradução: quase</div>
+        </div>
+
+        <div class="noticia-full" data-cat="lance">
+          <div class="nf-header">
+            <div class="tag tag-lance">⏱️ ÚLTIMO LANCE</div>
+            <span class="nf-data">há 45 min · Camilo</span>
+          </div>
+          <h2 class="nf-titulo">Nos acréscimos, com o placar empatado, o jovem atacante de 19 anos recebeu a bola dentro da área, girou para o gol e chutou com uma força absurda em direção ao ângulo superior direito. A bola voou, o goleiro mergulhou, e então o Camilo</h2>
+          <p class="nf-corpo">Era o lance decisivo. O Camilo estava de pé, microfone na mão, pronto para a transmissão mais importante da sua carreira. Seis câmeras focadas no gol. Setenta mil torcedores em silêncio. E nesse momento preciso, o Camilo recebeu uma mensagem no WhatsApp que o distraiu completamente.</p>
+          <div class="nf-corte">
+            <span class="corte-icon">✂</span>
+            <span>A mensagem era de propaganda. O Camilo não sabe o resultado até hoje.</span>
+          </div>
+          <div class="nf-aviso">📊 Matéria: 89% concluída · É a mais perto de terminar que o Camilo já chegou · Não vai terminar</div>
+        </div>
+
+        <div class="noticia-full" data-cat="nacional">
+          <div class="nf-header">
+            <div class="tag tag-nacional">🇧🇷 NACIONAL</div>
+            <span class="nf-data">há 3h · Camilo</span>
+          </div>
+          <h2 class="nf-titulo">Após série de seis derrotas seguidas, presidente do clube convoca assembleia geral para explicar por que tudo está indo muito bem e o projeto está no caminho certo, que é um caminho que leva direto para</h2>
+          <p class="nf-corpo">A assembleia foi marcada para as 19h de uma quinta-feira chuvosa. Compareceram 847 sócios. O presidente chegou às 19h40 com um PowerPoint de 94 slides. Passou pelos primeiros 12 slides em 70 minutos. O Camilo cobriu os primeiros 12 slides. Slide 13 em diante: em breve.</p>
+          <div class="nf-corte">
+            <span class="corte-icon">✂</span>
+            <span>O Camilo tem os slides salvos. O computador do Camilo não abre o formato.</span>
+          </div>
+          <div class="nf-aviso">📊 Matéria: 13% concluída (proporcional aos slides cobertos) · Slides restantes: 82 · Esperança: presente</div>
+        </div>
+
+      </div>
+
+      <!-- ANÚNCIO FICTÍCIO 2 -->
+      <div class="anuncio-ficticio">
+        <div class="af-label">PUBLI</div>
+        <div class="af-conteudo">
+          <div class="af-emoji">⚽</div>
+          <div class="af-texto">
+            <strong>PLANO DE SAÚDE MEIA BOLA™</strong><br/>
+            Cobertura completa para metade do seu corpo. A outra metade você resolve com o plano concorrente. Carência: 6 me
+          </div>
+        </div>
+        <div class="af-rodape">Não lemos a segunda metade do contrato · Você também não vai ler</div>
+      </div>
+
+    </section>
+
+    <!-- ======== EQUIPE ======== -->
+    <section id="sec-equipe" class="pagina">
+
+      <div class="sec-header">
+        <h2 class="sec-titulo">A EQUIPE DA MEIA BOLA</h2>
+        <p class="sec-sub">Cinco profissionais. Zero notícias completas. Uma visão.</p>
+      </div>
+
+      <div class="equipe-grid">
+
+        <!-- CAMILO — O PRINCIPAL -->
+        <div class="perfil-card perfil-destaque">
+          <div class="perfil-avatar perfil-av-camilo">📝</div>
+          <div class="perfil-nome">CAMILO</div>
+          <div class="perfil-cargo">Editor-Chefe · Fundador · Figura Quase Mítica</div>
+          <div class="perfil-tag perfil-tag-camilo">★ CRIADOR DAS NOTÍCIAS PELA METADE</div>
+          <p class="perfil-bio">
+            Camilo fundou a Posse de Meia Bola em um momento de inspiração que ele próprio descreve como "foi uma ideia que tive enquanto". Jornalista de formação, começou sua carreira num jornal local onde ficou famoso por entregar sempre pautas excelentes, escritas até a metade. Seus editores anteriores relatam que as pautas do Camilo eram "as melhores que nunca terminavam". Atualmente dirige a redação com pulso firme — o pulso só fraqueja quando está perto do fim da matéria. Sua filosofia editorial é simples: "a notícia mais importante é aquela que o leitor complet
+          </p>
+          <div class="perfil-frases">
+            <div class="frases-titulo">Frases típicas do Camilo:</div>
+            <div class="frase-item">"Já tô terminando, só falta a conclu"</div>
+            <div class="frase-item">"Essa é a melhor matéria que eu já es"</div>
+            <div class="frase-item">"Manda mais cinco minutos que eu acab"</div>
+            <div class="frase-item">"O lead tá ótimo, agora é só o resto que eu ain"</div>
+          </div>
+          <div class="perfil-stats">
+            <div class="pstat"><div class="pstat-num">847</div><div class="pstat-label">matérias iniciadas</div></div>
+            <div class="pstat"><div class="pstat-num">0</div><div class="pstat-label">matérias concluídas</div></div>
+            <div class="pstat"><div class="pstat-num">∞</div><div class="pstat-label">potencial</div></div>
+          </div>
+        </div>
+
+        <!-- EDISPARONI -->
+        <div class="perfil-card">
+          <div class="perfil-avatar">🎙️</div>
+          <div class="perfil-nome">EDISPARONI</div>
+          <div class="perfil-cargo">Narrador · Dramaturgo Involuntário</div>
+          <p class="perfil-bio">Edisparoni narra como se cada partida fosse a final da Copa do Mundo de 1950. Um lateral direito recebendo um lateral errou um passe simples no campo defensivo se torna, na voz do Edisparoni, "o momento mais devastador da história do esporte humano". Já foi suspenso três vezes por causar crises de ansiedade coletiva em torcidas que ganhavam por 4 a 0.</p>
+          <div class="perfil-frases">
+            <div class="frases-titulo">Frases típicas:</div>
+            <div class="frase-item">"ISSO É O FIM! ISSO É O FIM! Bom... não é o fim. Mas parecia."</div>
+            <div class="frase-item">"O GOLEIRO SALTOU COMO UM CONDOR! Um condor pequenininho, mas ainda assim."</div>
+            <div class="frase-item">"E A MULTIDÃO ENLOUQUECE!" *(eram 200 pessoas)*</div>
+          </div>
+        </div>
+
+        <!-- BALA JUQUINHA -->
+        <div class="perfil-card">
+          <div class="perfil-avatar">💬</div>
+          <div class="perfil-nome">BALA JUQUINHA</div>
+          <div class="perfil-cargo">Comentarista · Especialista em Nada Específico</div>
+          <p class="perfil-bio">Bala Juquinha entrou na Posse de Meia Bola através de um e-meio que enviou para a redação. O e-meio chegou pela metade, o que o Camilo considerou "qualificação suficiente". Juquinha comenta futebol, política, culinária e meteorologia com o mesmo nível de profundidade: raso, mas confiante. Sua análise pré-jogo é sempre diferente de tudo que acontece no jogo.</p>
+          <div class="perfil-frases">
+            <div class="frases-titulo">Frases típicas:</div>
+            <div class="frase-item">"O gramado estava mais verde hoje. Isso afetou tudo."</div>
+            <div class="frase-item">"Eu tinha previsto exatamente isso, só não tinha dito pra ninguém."</div>
+            <div class="frase-item">"Taticamente falando, o time jogou com bola. Isso é fundamental."</div>
+          </div>
+        </div>
+
+        <!-- VESTINO -->
+        <div class="perfil-card">
+          <div class="perfil-avatar">📊</div>
+          <div class="perfil-nome">VESTINO</div>
+          <div class="perfil-cargo">Analista Tático · Mestre do Raciocínio Inacabado</div>
+          <p class="perfil-bio">Vestino passou 11 anos estudando futebol na Europa. Tem três pós-graduações. Fala seis idiomas. Conhece todos os sistemas táticos inventados desde 1863. E mesmo assim, toda vez que começa uma análise, chega num ponto específico do raciocínio e para. Não porque não sabe. Apenas porque considera que "o resto o torcedor já sabe". O torcedor não sabe.</p>
+          <div class="perfil-frases">
+            <div class="frases-titulo">Frases típicas:</div>
+            <div class="frase-item">"O time jogou num 4-3-3 que na verdade era um 4-4-2, mas com características de..."</div>
+            <div class="frase-item">"A pressão alta gerou superioridade numérica no terço final, o que significa que..."</div>
+            <div class="frase-item">"Tacticamente, o que aconteceu foi exatamente o que eu esperava, que era..."</div>
+          </div>
+        </div>
+
+        <!-- VENTONALDO -->
+        <div class="perfil-card">
+          <div class="perfil-avatar">🌬️</div>
+          <div class="perfil-nome">VENTONALDO</div>
+          <div class="perfil-cargo">Colunista · Sensor de Mudanças Inexplicáveis</div>
+          <p class="perfil-bio">Ventonaldo tem um dom único: ele sente o jogo mudar antes de todo mundo. O problema é que ele nunca explica o que mudou, por quê mudou, nem o que vai mudar agora. Ele apenas sente. E garante. Com uma certeza absoluta que não se sustenta em nenhuma evidência concreta, mas que é dita com uma convicção tão inabalável que todo mundo acredita por uns 30 segundos.</p>
+          <div class="perfil-frases">
+            <div class="frases-titulo">Frases típicas:</div>
+            <div class="frase-item">"Eu sinto que o jogo está prestes a mudar completamente."</div>
+            <div class="frase-item">"Mudou. Vocês sentiram? Eu senti. Mudou."</div>
+            <div class="frase-item">"O vento virou. No futebol, quando o vento vira..." *(pausa)* "...é isso."</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ANÚNCIO FICTÍCIO 3 -->
+      <div class="anuncio-ficticio">
+        <div class="af-label">PUBLI</div>
+        <div class="af-conteudo">
+          <div class="af-emoji">📚</div>
+          <div class="af-texto">
+            <strong>LIVRO: "ANÁLISE TÁTICA COMPLETA DO FUTEBOL MODERNO" — por Vestino</strong><br/>
+            528 páginas. Capítulos 1 a 14 disponíveis. Capítulos 15 a 28: Vestino está desenvolvendo o raciocín
+          </div>
+        </div>
+        <div class="af-rodape">Editora Meia Bola · R$ 89,90 (ou R$ 44,95 pela metade do livro) · Frete: gráti</div>
+      </div>
+
+    </section>
+
+    <!-- ======== SOBRE ======== -->
+    <section id="sec-sobre" class="pagina">
+
+      <div class="sec-header">
+        <h2 class="sec-titulo">SOBRE A POSSE DE MEIA BOLA</h2>
+      </div>
+
+      <div class="sobre-grid">
+        <div class="sobre-principal">
+
+          <div class="sobre-bloco">
+            <h3>Nossa Missão</h3>
+            <p>A Posse de Meia Bola nasceu da visão singular do Camilo: um portal de notícias esportivas que entrega exatamente o que promete. Como prometemos metade da informação, sempre cumprimos. Isso nos torna, tecnicamente, o portal de notícias mais preciso do Brasil.</p>
+            <p>Nossa missão é simples: cobrir o futebol com a profundidade que ele merece — até onde o Camilo conseguir. O Camilo consegue bastante. Ele só não consegue o fi</p>
+          </div>
+
+          <div class="sobre-bloco">
+            <h3>Nossa História</h3>
+            <p>O portal foi fundado em um dia que o Camilo descreve como "foi num dia de semana, eu estava em casa, ou talvez no trabalho, não lembro bem, mas estava com o computador aberto e surgiu a ideia de criar um". A data exata de fundação consta nos registros internos, mas o arquivo está salvo em um HD externo que o Camilo perdeu durante uma cobertura do Brasileirão.</p>
+            <p>Nos primeiros meses, o site tinha apenas três notícias. Todas iniciadas no mesmo dia. Todas pelo Camilo. Todas ainda sem conclusão. Esse espírito pioneiro permanece intacto.</p>
+          </div>
+
+          <div class="sobre-bloco">
+            <h3>Sobre Fake News</h3>
+            <p>Diferente de outros portais, a Posse de Meia Bola nunca publica fake news. Publicamos apenas meia news. Há uma diferença filosófica enorme aqui que o Vestino começou a explicar numa reunião de redação e ainda não terminou de explicar.</p>
+            <p>Nossa política editorial é clara: publicamos tudo que o Camilo escreve. O Camilo escreve até onde escreve. O que ficou de fora, o leitor preenche com a própria imaginação. Isso nos torna, a rigor, um portal interativo.</p>
+          </div>
+
+          <div class="sobre-bloco">
+            <h3>Sobre o Futebol Moderno</h3>
+            <p>A Posse de Meia Bola acredita que o futebol moderno tem um problema grave: muita informação. Dados, estatísticas, xG, PPDA, mapas de calor — tudo isso sobrecarrega o torcedor. Nós resolvemos isso retirando metade da informação antes de publicar. Considere isso um serviço.</p>
+            <p>O Bala Juquinha vai além: "O futebol moderno esqueceu que o gramado tem dois lados. Nós cobrimos apenas um. Mas cobrimos muito bem."</p>
+          </div>
+
+        </div>
+
+        <div class="sobre-lateral">
+          <div class="sobre-card-stat">
+            <div class="bstat-titulo">EM NÚMEROS</div>
+            <div class="bstat-item"><span class="bstat-n">1.247</span><span class="bstat-l">matérias iniciadas pelo Camilo</span></div>
+            <div class="bstat-item"><span class="bstat-n">0</span><span class="bstat-l">matérias concluídas pelo Camilo</span></div>
+            <div class="bstat-item"><span class="bstat-n">847</span><span class="bstat-l">cafés bebidos durante matérias</span></div>
+            <div class="bstat-item"><span class="bstat-n">23</span><span class="bstat-l">computadores que travaram no momento errado</span></div>
+            <div class="bstat-item"><span class="bstat-n">∞</span><span class="bstat-l">confiança na próxima matéria do Camilo</span></div>
+          </div>
+
+          <div class="sobre-card-aviso">
+            <div class="sca-titulo">⚠️ AVISO LEGAL</div>
+            <p>As informações publicadas neste portal são verdadeiras até o ponto em que o Camilo parou de escrever. O que vem depois é especulação. Mas especulação bem-intencionada.</p>
+            <p>Este portal não se responsabiliza por decisões tomadas com base em notícias que terminam no meio de uma</p>
+          </div>
+
+          <div class="sobre-card-premi">
+            <div class="sca-titulo">🏆 PRÊMIOS</div>
+            <div class="premio-item">🥇 Melhor Portal Incompleto do Ano — 2023</div>
+            <div class="premio-item">🥈 Finalista: Jornalismo Pela Metade — 2022</div>
+            <div class="premio-item">📜 Menção honrosa: Matéria mais longa jamais inicia</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======== CONTATO ======== -->
+    <section id="sec-contato" class="pagina">
+
+      <div class="sec-header">
+        <h2 class="sec-titulo">CON</h2>
+        <p class="sec-sub">Ficou na metade. Igualzinho às matérias do Camilo. Entre em contato mesmo assim.</p>
+      </div>
+
+      <div class="contato-grid">
+        <div class="contato-form-area">
+
+          <div class="form-aviso-topo">
+            📩 Sua mensagem será recebida pelo Camilo. O Camilo vai ler. O Camilo vai responder até a metade.
+          </div>
+
+          <form class="contato-form" onsubmit="enviarContato(event)">
+
+            <div class="form-grupo">
+              <label class="form-label">Seu nome completo (até onde você conseguir digitar)</label>
+              <input type="text" class="form-input" placeholder="Nome e sob" required />
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label">E-meio <span class="label-note">(chamamos de e-meio porque a resposta vem só até a metade)</span></label>
+              <input type="email" class="form-input" placeholder="voce@seuservi" required />
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label">Tele-fone <span class="label-note">(só precisamos de metade do número)</span></label>
+              <input type="tel" class="form-input" placeholder="(11) 9999-" />
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label">Assun <span class="label-note">(o título do seu contato, até onde der)</span></label>
+              <input type="text" class="form-input" placeholder="Quero falar sobre a matéria do Cam" required />
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label">Sua mensagem (pode ser pela metade, o Camilo vai entender)</label>
+              <textarea class="form-textarea" rows="5" placeholder="Olá equipe da Meia Bola, eu queria dizer que vocês são muito bons em" required></textarea>
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label">Como você conheceu o portal?</label>
+              <select class="form-select">
+                <option>Alguém me mandou a matéria que não tinha fi</option>
+                <option>Vi o Camilo tentando terminar uma frase</option>
+                <option>Procurei "notícias incompletas sobre futebol"</option>
+                <option>O Vestino me indicou mas não terminou de explica</option>
+                <option>O Ventonaldo disse que algo ia mudar. Mudou.</option>
+                <option>Outr</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-enviar">ENVIAR MEIA MENSAGEM →</button>
+
+          </form>
+        </div>
+
+        <div class="contato-lateral">
+
+          <div class="contato-info-card">
+            <h3>Onde nos encontrar</h3>
+            <div class="ci-item">📍 <span><strong>Endere</strong> — o Camilo ia escrever o endereço completo mas achou que era muita informação</span></div>
+            <div class="ci-item">📞 <span><strong>Tele-fone:</strong> (11) 9999- · a outra metade você descobre ligando</span></div>
+            <div class="ci-item">📩 <span><strong>E-meio:</strong> redacao@meiabola · .com.br · a segunda parte do domínio vem no próximo e-meio</span></div>
+            <div class="ci-item">🕐 <span><strong>Horário de atendimento:</strong> das 9h ao meio-</span></div>
+          </div>
+
+          <div class="contato-info-card">
+            <h3>Seja um colunista</h3>
+            <p>Quer escrever para a Posse de Meia Bola? Os requisitos são simples:</p>
+            <ul class="req-lista">
+              <li>✅ Gostar de futebol (ou pelo menos da metade)</li>
+              <li>✅ Ser capaz de iniciar textos com confiança</li>
+              <li>✅ Não ter compromisso com conclu</li>
+              <li>✅ Ter disponibilidade para cobrir eventos até o inter</li>
+            </ul>
+            <p class="req-nota">* Experiência com jornalismo é opcional. Capacidade de parar no momento errado é obrigatória.</p>
+          </div>
+
+          <div class="contato-info-card camilo-disponibilidade">
+            <h3>📝 Camilo está disponível?</h3>
+            <div class="cd-status" id="camiloDisp">
+              <span class="dot-live"></span>
+              <span>Camilo está digitando algo importante e não pode ser interromp</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="fl-ball">⚽</span>
+        <div>
+          <div class="fl-nome">POSSE DE MEIA BOLA</div>
+          <div class="fl-sub">NO MEIO DE CAMPO</div>
+        </div>
+      </div>
+      <div class="footer-frase">
+        "Posse de meia bola. Informação pela metade."
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="ir('home',null);return false;">Home</a>
+        <a href="#" onclick="ir('noticias',null);return false;">Notícias</a>
+        <a href="#" onclick="ir('equipe',null);return false;">Equipe</a>
+        <a href="#" onclick="ir('sobre',null);return false;">Sobre</a>
+        <a href="#" onclick="ir('contato',null);return false;">Con</a>
+      </div>
+      <div class="footer-copy">
+        © <span id="anoAtual"></span> Posse de Meia Bola · Todos os direitos reservados até a meti
+        <br/>Desenvolvido pelo Camilo · (o layout completo vem na próxima vers
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
